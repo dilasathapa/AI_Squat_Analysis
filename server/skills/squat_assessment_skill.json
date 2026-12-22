@@ -1,0 +1,158 @@
+
+{
+  "skill_name": "Squat Form Assessment",
+  "version": "1.0.0",
+  "description": "Document-grounded assessment of barbell squat technique using video evidence.",
+  "reference_document": "Document_for_skill.pdf",
+  "reference_pages": "1-35",
+  "assessment_statuses": [
+    "meets_standard",
+    "does_not_meet_standard",
+    "cannot_assess"
+  ],
+  "global_instructions": [
+    "Assess only against the supplied reference document.",
+    "Do not invent numerical thresholds that the document does not specify.",
+    "Evaluate each repetition separately wherever possible.",
+    "Every finding must include supporting video evidence and a timestamp.",
+    "Distinguish directly observed landmarks from estimated measurements.",
+    "Use cannot_assess when required landmarks are occluded, outside the frame, or unreliable.",
+    "Do not interpret pose detection confidence as proof of correct exercise technique.",
+    "A side-view video cannot reliably establish every three-dimensional movement criterion."
+  ],
+  "criteria": [
+    {
+      "id": "depth",
+      "name": "Squat depth",
+      "standard": "The hip joint must descend below the level of the top of the patella at the bottom of the squat.",
+      "source_section": "The Squat; Squat Depth - Safety and Importance; Figure 2-1",
+      "source_page": "Reference page containing Figure 2-1 and Squat Depth - Safety and Importance",
+      "side_view_assessable": true,
+      "required_evidence": [
+        "Bottom position timestamp",
+        "Visible hip-joint or hip-crease landmark",
+        "Visible top of patella",
+        "Relative vertical position of the two landmarks"
+      ],
+      "limitations": [
+        "A model hip-center landmark is not identical to the hip crease.",
+        "A model knee-center landmark is not identical to the top of the patella.",
+        "If the exact depth landmarks cannot be identified, return cannot_assess."
+      ]
+    },
+    {
+      "id": "knee_position",
+      "name": "Knee position",
+      "standard": "The knees should be pushed outward and remain in a parallel line with the correctly positioned feet.",
+      "source_section": "Generating Hip Drive; The Important Things You're Going to Do Wrong",
+      "side_view_assessable": false,
+      "required_evidence": [],
+      "limitations": [
+        "Medial and lateral knee tracking requires a frontal or oblique view.",
+        "A side view cannot reliably establish whether the knees track parallel to the feet."
+      ]
+    },
+    {
+      "id": "stance",
+      "name": "Stance and foot angle",
+      "standard": "Heels should be approximately shoulder-width apart, with toes pointed outward approximately 30 degrees.",
+      "source_section": "Generating Hip Drive; Adding the Bar",
+      "side_view_assessable": false,
+      "required_evidence": [],
+      "limitations": [
+        "Stance width and toe angle require a front or overhead view.",
+        "Do not infer these measurements from a side-view projection."
+      ]
+    },
+    {
+      "id": "eye_gaze",
+      "name": "Eye gaze",
+      "standard": "The lifter should look toward a fixed point on the floor several feet in front of them.",
+      "source_section": "Generating Hip Drive; Eye Gaze Direction",
+      "side_view_assessable": false,
+      "required_evidence": [],
+      "limitations": [
+        "Head orientation is not proof of actual eye gaze.",
+        "Facial direction alone cannot establish the precise point being viewed."
+      ]
+    },
+    {
+      "id": "back_angle",
+      "name": "Back angle",
+      "standard": "Maintain a tight, extended back position and an appropriate inclined torso angle. The reference warns against a back angle that becomes excessively vertical or horizontal.",
+      "source_section": "Generating Hip Drive; Figure 2-13; Figure 2-22",
+      "side_view_assessable": true,
+      "required_evidence": [
+        "Visible shoulder landmark",
+        "Visible hip landmark",
+        "Estimated torso angle during descent and ascent"
+      ],
+      "limitations": [
+        "Torso angle is an estimate from a two-dimensional projection.",
+        "The document does not establish a universal numerical acceptable-angle range.",
+        "Do not classify a specific angle as incorrect using an invented threshold."
+      ]
+    },
+    {
+      "id": "hip_drive",
+      "name": "Hip drive",
+      "standard": "During ascent, drive the hips upward out of the bottom position rather than lifting the chest and allowing the back angle to become excessively vertical.",
+      "source_section": "Generating Hip Drive; Figure 2-14; Figure 2-22",
+      "side_view_assessable": true,
+      "required_evidence": [
+        "Hip movement through ascent",
+        "Shoulder movement through ascent",
+        "Estimated torso-angle changes",
+        "Bottom and ascent timestamps"
+      ],
+      "limitations": [
+        "Two-dimensional hip and shoulder trajectories provide indirect evidence only.",
+        "Do not claim to measure muscle activation or posterior-chain recruitment."
+      ]
+    },
+    {
+      "id": "bar_placement",
+      "name": "Bar placement",
+      "standard": "For the low-bar squat described in the reference, the bar should rest just below the spine of the scapula.",
+      "source_section": "Adding the Bar; Figure 2-19",
+      "side_view_assessable": false,
+      "required_evidence": [
+        "Clearly visible barbell",
+        "Visible scapular-spine reference"
+      ],
+      "limitations": [
+        "The current pose model does not identify the spine of the scapula.",
+        "A shoulder landmark alone cannot establish exact bar placement."
+      ]
+    },
+    {
+      "id": "rack_height",
+      "name": "Rack height",
+      "standard": "The reference recommends setting the rack bar at approximately mid-sternum height.",
+      "source_section": "Adding the Bar",
+      "side_view_assessable": false,
+      "required_evidence": [
+        "Visible rack",
+        "Visible bar before unracking",
+        "Visible lifter torso"
+      ],
+      "limitations": [
+        "The rack may be outside the recording frame.",
+        "The pre-unrack setup may not be recorded."
+      ]
+    }
+  ],
+  "finding_schema": {
+    "criterion_id": "string",
+    "criterion_name": "string",
+    "repetition": "integer or null",
+    "status": "meets_standard | does_not_meet_standard | cannot_assess",
+    "source_section": "string",
+    "timestamp_seconds": "number or null",
+    "frame_number": "integer or null",
+    "observed_measurement": "object or null",
+    "explanation": "string",
+    "actionable_feedback": "string",
+    "uncertainty": "string or null"
+  }
+}
