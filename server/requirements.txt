@@ -16,7 +16,7 @@ imageio-ffmpeg==0.8.2
 kiwisolver==1.5.1
 matplotlib==3.11.2
 mediapipe==0.10.30
-numpy==2.4.6
+numpy==1.26.4
 opencv-contrib-python==4.11.0.86
 opentelemetry-api==1.46.2
 packaging==26.4
